@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTS Trail Animation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section class="ants-section">
+    <!-- Animated ant trail canvas -->
+    <canvas id="trail-canvas"></canvas>
+
+    <!-- Content overlay -->
+    <div class="content">
+      <div class="values-row">
+        <div class="value-card">
+          <h3>Safe</h3>
+          <p>Our expert coaches are dedicated to creating a safe and inclusive space where every child can thrive. Your child's wellbeing is our top priority.</p>
+        </div>
+        <div class="value-card">
+          <h3>Fun</h3>
+          <p>When kids are excited about playing, they're more motivated to learn and improve. Our mission is to foster that enthusiasm by maximizing FUN so that your child loves sports for a lifetime.</p>
+        </div>
+        <div class="value-card">
+          <h3>Age-Appropriate</h3>
+          <p>Our coaching meets all children at their unique level. Age-appropriate equipment and positive language is crucial for athletic and social-emotional development.</p>
+        </div>
+      </div>
+
+      <h2 class="tagline">Our commitment is to abide<br>by our three core values at all times: safe, fun, and age-appropriate.</h2>
+
+      <div class="mascot-area">
+        <img src="images/mascot.svg" alt="ANTS mascot" class="mascot" />
+      </div>
+    </div>
+
+    <!-- SVG goo filter for metaball effect -->
+    <svg style="position:absolute;width:0;height:0;">
+      <defs>
+        <filter id="goo">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur"/>
+          <feColorMatrix in="blur" type="matrix"
+            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 8 -3" result="goo"/>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Hidden SVG for path computation -->
+    <svg id="path-svg" width="0" height="0" style="position:absolute;pointer-events:none;" viewBox="0 0 1376 258">
+      <path id="trail-path" d="" fill="none" />
+    </svg>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
